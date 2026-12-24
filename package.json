@@ -1,0 +1,17 @@
+{
+  "name": "digix-ai-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DigiX AI Studio — Create. Translate. Automate. By DigitX Technology.",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@digix/web run dev",
+    "build:web": "npm --workspace=@digix/web run build",
+    "typecheck:web": "npm --workspace=@digix/web run typecheck",
+    "dev:api": "uv run --directory services/api uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "test:api": "uv run --directory services/api pytest -q"
+  }
+}
