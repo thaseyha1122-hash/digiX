@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DigiX AI Studio",
+  "version": "0.1.0",
+  "identifier": "com.digitxtechnology.digixaistudio",
+  "build": {
+    "beforeDevCommand": "npm --workspace=@digix/web run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm --workspace=@digix/web run build",
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "DigiX AI Studio",
+        "width": 1360,
+        "height": 840,
+        "minWidth": 1024,
+        "minHeight": 640
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:8000 ws://127.0.0.1:8000 https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"]
+  }
+}
